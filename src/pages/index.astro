@@ -1,0 +1,525 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SplitHeading from '../components/SplitHeading.astro';
+import Faq from '../components/Faq.astro';
+import Certs from '../components/Certs.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { company, stats, services, projects, reviews, faq, steps } from '../data/site';
+import { img, alts, certImg } from '../data/images';
+
+const serviceIcons: Record<string, string> = { privat: 'home', naering: 'building', forsikring: 'umbrella', graving: 'digger' };
+const trades = ['Tømrere', 'Snekkere', 'Forskalingssnekkere', 'Møbelsnekkere', 'Murere', 'Flisleggere', 'Malere', 'Gravearbeid'];
+const clients = ['Privatpersoner', 'Bedrifter', 'Kommuner', 'Borettslag', 'Forsikringsselskaper'];
+---
+<Base title="Byggmester i Vestfold | Bjørns Bygg AS">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__txt">
+        <span class="eyebrow" data-reveal>Din lokale byggmester</span>
+        <SplitHeading tag="h1" text="Byggmester med kvalitet i alle ledd" accent={['kvalitet']} delay={0.1} />
+        <p class="lead" data-reveal style="--d:.35s">
+          Bjørns Bygg AS er din lokale byggmester i Vestfold, med base på Skoppum i Horten. Vi hjelper med tilbygg, nybygg, rehabilitering, tak og grunnarbeid for private, bedrifter og offentlige aktører i hele fylket.
+        </p>
+        <div class="hero__btns" data-reveal style="--d:.45s">
+          <a href="/kontakt" class="btn">Gratis befaring
+            <span class="ic-wrap"><Icon name="arrow" size={18} stroke={2} /><Icon name="arrow" size={18} stroke={2} /></span>
+          </a>
+          <a href={company.phoneHref} class="btn btn--ghost"><Icon name="phone" size={17} /> Ring {company.phone}</a>
+        </div>
+        <div class="hero__trust" data-reveal style="--d:.55s">
+          <div class="hero__certs">
+            {Object.entries(certImg).map(([k, src]) => <span><Image src={src} alt="" width={80} height={80} /></span>)}
+          </div>
+          <p><strong>Mesterbedrift siden 2014</strong><br />Sentralt godkjent · Miljøfyrtårn</p>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="hero__img frame" data-reveal="clip" data-parallax>
+          <Image src={img.hero} alt={alts.hero} widths={[700, 1100, 1672]} sizes="(max-width: 960px) 100vw, 60vw" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="stats">
+        {stats.map((s, i) => (
+          <li data-reveal style={`--d:${0.1 + i * 0.08}s`}>
+            <span class="stats__n"><span data-count={s.value}>{s.value}</span>{s.value === 30 && <sup>+</sup>}</span>
+            <span class="stats__l label">{s.label}</span>
+            <span class="stats__d">{s.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TJENESTER -->
+  <section class="section svc" id="tjenester">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div>
+          <span class="eyebrow" data-reveal>Våre tjenester</span>
+          <SplitHeading text="Hvordan kan vi hjelpe deg?" accent={['hjelpe']} />
+        </div>
+        <p class="lead" data-reveal>Som byggmester i Vestfold leverer vi komplette bygg- og håndverkstjenester til private, bedrifter og offentlige aktører. Vi hjelper deg med både små og store prosjekter, med kvalitet i alle ledd.</p>
+      </div>
+
+      <div class="svc__grid" data-svc>
+        <div class="svc__list" role="tablist" aria-label="Velg tjenesteområde">
+          {services.map((s, i) => (
+            <button class={`svc__tab ${i === 0 ? 'is-active' : ''}`} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={i} data-reveal style={`--d:${i * 0.07}s`}>
+              <span class="svc__num label">0{i + 1}</span>
+              <span class="svc__ic"><Icon name={serviceIcons[s.id]} size={22} /></span>
+              <span class="svc__name">{s.label}<small>{s.lead}</small></span>
+              <span class="svc__arrow"><Icon name="arrow" size={20} stroke={2} /></span>
+              <span class="svc__bar"></span>
+            </button>
+          ))}
+        </div>
+
+        <div class="svc__stage">
+          {services.map((s, i) => (
+            <article class={`svc__panel ${i === 0 ? 'is-active' : ''}`} role="tabpanel" data-panel={i}>
+              <div class="svc__img frame">
+                <Image src={img[s.image as keyof typeof img]} alt={alts[s.image]} widths={[600, 800]} sizes="(max-width: 960px) 100vw, 45vw" loading="lazy" />
+              </div>
+              <div class="svc__body">
+                <h3>{s.title}</h3>
+                <ul class="svc__chips">
+                  {s.items.map((it) => <li><Icon name="check" size={14} stroke={2.4} />{it.t}</li>)}
+                </ul>
+                <a href={`/tjenester#${s.id}`} class="link-arrow"><span class="line">Les mer om {s.label.toLowerCase()}</span><Icon name="arrow" size={18} stroke={2} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OM OSS -->
+  <section class="section section--soft about">
+    <div class="wrap">
+      <div class="about__grid">
+        <div class="about__media">
+          <div class="about__img frame" data-reveal="clip">
+            <Image src={img.team} alt={alts.team} widths={[600, 1000, 1200]} sizes="(max-width: 960px) 100vw, 45vw" loading="lazy" />
+          </div>
+          <div class="about__img2 frame" data-reveal="clip" style="--d:.15s">
+            <Image src={img.tak} alt={alts.tak} widths={[400, 700]} sizes="(max-width: 960px) 40vw, 20vw" loading="lazy" />
+          </div>
+          <div class="about__img3 frame" data-reveal="clip" style="--d:.3s">
+            <Image src={img.grav2} alt={alts.grav2} widths={[400, 640]} sizes="(max-width: 960px) 40vw, 20vw" loading="lazy" />
+          </div>
+        </div>
+        <div class="about__txt">
+          <span class="eyebrow" data-reveal>Om Bjørns Bygg AS</span>
+          <SplitHeading text="Din byggmester i Vestfold – en samarbeidspartner" accent={['samarbeidspartner']} />
+          <p class="lead" data-reveal>Bjørns Bygg AS ble etablert i 2008 og har vært mesterbedrift siden 2014. I dag er vi 30 ansatte med bred kompetanse innen bygg, rehabilitering og håndverk.</p>
+          <p data-reveal>Hos oss finner du flere fag samlet under samme tak. Det betyr at du som kunde kan forholde deg til én samarbeidspartner gjennom hele prosjektet. Felles for alle oppdrag er målet om å levere solid håndverk, effektive prosesser og god kvalitet til riktig pris.</p>
+
+          <div class="about__group" data-reveal>
+            <span class="label">Fagfolk under samme tak</span>
+            <ul class="tags">{trades.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="about__group" data-reveal>
+            <span class="label">Vi utfører oppdrag for</span>
+            <ul class="tags tags--line">{clients.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__certs"><Certs /></div>
+    </div>
+  </section>
+
+  <!-- PROSESS -->
+  <section class="section process">
+    <div class="wrap process__grid">
+      <div class="process__head">
+        <span class="eyebrow" data-reveal>Slik jobber vi</span>
+        <SplitHeading text="Til avtalt tid og riktig pris" accent={['riktig', 'pris']} />
+        <p class="lead" data-reveal>Fra første befaring til ferdig resultat – du vet alltid hva som skjer, og hvem du skal snakke med.</p>
+        <a href="/kontakt" class="btn" data-reveal>Bestill gratis befaring
+          <span class="ic-wrap"><Icon name="arrow" size={18} stroke={2} /><Icon name="arrow" size={18} stroke={2} /></span>
+        </a>
+      </div>
+      <ol class="steps" data-steps>
+        <span class="steps__track"><span class="steps__fill" data-fill></span></span>
+        {steps.map((s, i) => (
+          <li class="step" data-step>
+            <span class="step__dot"><Icon name={s.icon} size={22} /></span>
+            <div>
+              <span class="step__n label">Steg 0{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROSJEKTER -->
+  <section class="section section--soft work">
+    <div class="wrap">
+      <div class="work__head">
+        <div>
+          <span class="eyebrow" data-reveal>Prosjekter og fagartikler</span>
+          <SplitHeading text="Aktuelle prosjekter og fagartikler" accent={['prosjekter']} />
+          <p class="lead" data-reveal>Inspirasjon, tips og kunnskap – fra idé til ferdig resultat.</p>
+        </div>
+        <div class="work__ctrl" data-reveal>
+          <div class="filters" role="group" aria-label="Filtrer">
+            <button class="is-on" data-filter="all">Alle</button>
+            <button data-filter="Prosjekt">Prosjekter</button>
+            <button data-filter="Fagartikkel">Fagartikler</button>
+          </div>
+          <div class="arrows">
+            <button aria-label="Forrige" data-prev><Icon name="arrow" size={20} stroke={2} /></button>
+            <button aria-label="Neste" data-next><Icon name="arrow" size={20} stroke={2} /></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rail" data-rail>
+      {projects.map((p, i) => (
+        <article class="card" data-type={p.type} data-reveal style={`--d:${i * 0.06}s`}>
+          <div class="card__img frame">
+            <Image src={img[p.img as keyof typeof img]} alt={alts[p.img]} widths={[480, 800]} sizes="(max-width: 700px) 85vw, 420px" loading="lazy" />
+          </div>
+          <span class={`card__type label ${p.type === 'Prosjekt' ? 'is-proj' : ''}`}>{p.type}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+          <span class="link-arrow"><span class="line">Les mer</span><Icon name="arrow" size={18} stroke={2} /></span>
+        </article>
+      ))}
+    </div>
+    <div class="wrap"><div class="rail__prog"><span data-prog></span></div></div>
+  </section>
+
+  <!-- KUNDEOMTALER -->
+  <section class="section reviews">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div>
+          <span class="eyebrow" data-reveal>Kundeomtaler</span>
+          <SplitHeading text="Dette sier kundene våre" accent={['kundene']} />
+        </div>
+        <div class="reviews__score" data-reveal>
+          <span class="stars">{[1,2,3,4,5].map(() => <Icon name="star" size={22} stroke={0} />)}</span>
+          <p>Fornøyde kunder fra Tolvsrød, Undrumsdal, Horten og resten av Vestfold.</p>
+        </div>
+      </div>
+      <div class="reviews__grid">
+        {reviews.map((r, i) => (
+          <figure class="rev" data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="rev__q"><Icon name="quote" size={30} stroke={0} /></span>
+            <span class="stars stars--sm">{[1,2,3,4,5].map(() => <Icon name="star" size={16} stroke={0} />)}</span>
+            <blockquote>«{r.q}»</blockquote>
+            <figcaption>
+              <span class="rev__av">{r.n.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+              <span><strong>{r.n}</strong><br />{r.p}</span>
+              <span class="rev__job label">{r.job}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--soft faqsec">
+    <div class="wrap faqsec__grid">
+      <div class="faqsec__head">
+        <span class="eyebrow" data-reveal>Vanlige spørsmål</span>
+        <SplitHeading text="Lurer du på noe?" accent={['noe?']} />
+        <p class="lead" data-reveal>Her er svarene på det kundene våre spør oftest om. Finner du ikke svaret, ring oss gjerne.</p>
+        <div class="ask" data-reveal>
+          <span class="ask__ic"><Icon name="phone" size={22} /></span>
+          <div>
+            <span class="label">Snakk med oss direkte</span>
+            <a href={company.phoneHref}>{company.phone}</a>
+            <a href={`mailto:${company.email}`} class="ask__mail">{company.email}</a>
+          </div>
+        </div>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <div class="section--soft"><CtaBlock image="viulsrod40" /></div>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding-top: clamp(40px, 6vw, 80px); overflow-x: clip; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero__txt :global(h1) { margin-bottom: 28px; }
+  .hero__txt .lead { max-width: 540px; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+  .hero__trust { display: flex; align-items: center; gap: 18px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; }
+  .hero__certs { display: flex; }
+  .hero__certs span { width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid var(--line); padding: 6px; margin-left: -10px; transition: transform .4s var(--ease); }
+  .hero__certs span:first-child { margin-left: 0; }
+  .hero__certs:hover span { margin-left: 2px; }
+  .hero__certs span:hover { transform: translateY(-4px); }
+  .hero__certs :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .hero__media { margin-right: calc(-1 * (max(0px, (100vw - var(--wrap)) / 2) + var(--gut))); }
+  .hero__img { aspect-ratio: 4 / 4.1; border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  .hero__img :global(img) { object-position: 62% 50%; }
+  :global(.js) .hero__img[data-reveal="clip"] { clip-path: inset(0 0 0 18% round var(--r-lg) 0 0 var(--r-lg)); }
+  :global(.js) .hero__img[data-reveal="clip"].in { clip-path: inset(0 0 0 0 round var(--r-lg) 0 0 var(--r-lg)); }
+
+  .stats { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats li { padding: 32px 28px 30px; border-right: 1px solid var(--line); display: grid; gap: 6px; transition: background .4s; }
+  .stats li:first-child { padding-left: 0; }
+  .stats li:last-child { border-right: 0; }
+  .stats__n { font-family: var(--f-head); font-weight: 700; font-size: clamp(2.4rem, 3.6vw, 3.4rem); color: var(--ink); letter-spacing: -.04em; line-height: 1; }
+  .stats__n sup { color: var(--red); font-size: .5em; vertical-align: top; margin-left: 2px; }
+  .stats__l { color: var(--red); margin-top: 8px; }
+  .stats__d { font-size: 14.5px; line-height: 1.45; }
+
+  /* TJENESTER */
+  .svc__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .svc__list { display: grid; border-top: 1px solid var(--line); }
+  .svc__tab {
+    position: relative; display: grid; grid-template-columns: 34px 52px 1fr 40px; align-items: center; gap: 12px;
+    padding: 26px 4px; text-align: left; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease);
+  }
+  .svc__num { color: var(--muted); transition: color .3s; }
+  .svc__ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--ink); transition: all .5s var(--ease); }
+  .svc__name { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.2rem, 1.7vw, 1.55rem); color: var(--ink); letter-spacing: -.02em; line-height: 1.2; }
+  .svc__name small { display: block; font-family: var(--f-body); font-weight: 300; font-size: 14.5px; color: var(--text); letter-spacing: 0; margin-top: 4px; max-height: 0; opacity: 0; overflow: hidden; transition: all .5s var(--ease); }
+  .svc__arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: all .5s var(--ease); }
+  .svc__bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+  .svc__tab:hover .svc__ic { background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .svc__tab:hover .svc__arrow { color: var(--ink); transform: translateX(4px); }
+  .svc__tab.is-active { padding-left: 14px; }
+  .svc__tab.is-active .svc__num { color: var(--red); }
+  .svc__tab.is-active .svc__ic { background: var(--red); color: #fff; transform: rotate(-8deg); }
+  .svc__tab.is-active .svc__name small { max-height: 60px; opacity: 1; }
+  .svc__tab.is-active .svc__arrow { background: var(--ink); color: #fff; }
+  .svc__tab.is-active .svc__bar { transform: scaleX(1); }
+
+  .svc__stage { position: sticky; top: calc(var(--header-h) + 24px); display: grid; }
+  .svc__panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility 0s .6s; }
+  .svc__panel.is-active { opacity: 1; visibility: visible; transition: opacity .6s var(--ease), visibility 0s; }
+  .svc__img { aspect-ratio: 16 / 10; }
+  .svc__panel .svc__img :global(img) { transform: scale(1.08); transition: transform 1.4s var(--ease); }
+  .svc__panel.is-active .svc__img :global(img) { transform: scale(1); }
+  .svc__body { padding: 30px 4px 0; }
+  .svc__body > * { opacity: 0; transform: translateY(14px); transition: all .6s var(--ease); }
+  .svc__panel.is-active .svc__body > * { opacity: 1; transform: none; }
+  .svc__panel.is-active .svc__body > :nth-child(2) { transition-delay: .08s; }
+  .svc__panel.is-active .svc__body > :nth-child(3) { transition-delay: .16s; }
+  .svc__body h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); margin-bottom: 18px; }
+  .svc__chips { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .svc__chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--pill); border: 1px solid var(--line); font-size: 14.5px; color: var(--dark); font-weight: 400; transition: all .3s; }
+  .svc__chips li :global(.icon) { color: var(--red); }
+  .svc__chips li:hover { border-color: var(--ink); }
+
+  /* OM OSS */
+  .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .about__media { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+  .about__img { grid-row: 1 / 3; aspect-ratio: 3 / 4; }
+  .about__img :global(img) { object-position: 30% 50%; }
+  .about__img2, .about__img3 { min-height: 0; }
+  .about__img2 :global(img), .about__img3 :global(img) { position: absolute; inset: 0; }
+  .about__txt :global(h2) { margin-bottom: 26px; }
+  .about__txt .lead { margin-bottom: 18px; color: var(--dark); }
+  .about__group { margin-top: 30px; }
+  .about__group .label { color: var(--ink); display: block; margin-bottom: 12px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { padding: 8px 15px; border-radius: var(--pill); background: #fff; font-size: 14.5px; color: var(--dark); font-weight: 400; transition: all .35s var(--ease); cursor: default; }
+  .tags li:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+  .tags--line li { background: transparent; border: 1px solid #dcdcdc; }
+  .tags--line li:hover { background: var(--red); border-color: var(--red); }
+  .about__certs { margin-top: clamp(64px, 8vw, 110px); }
+
+  /* PROSESS */
+  .process__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+  .process__head { position: sticky; top: calc(var(--header-h) + 40px); align-self: start; }
+  .process__head :global(h2) { margin-bottom: 24px; }
+  .process__head .lead { margin-bottom: 36px; max-width: 440px; }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0 0 0 0; display: grid; gap: 0; }
+  .steps__track { position: absolute; left: 31px; top: 32px; bottom: 32px; width: 2px; background: var(--line); }
+  .steps__fill { position: absolute; inset: 0; background: var(--red); transform-origin: top; transform: scaleY(var(--p, 0)); }
+  .step { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 28px; padding: 0 0 64px; }
+  .step:last-child { padding-bottom: 0; }
+  .step__dot { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); color: var(--muted); transition: all .6s var(--ease); }
+  .step.is-on .step__dot { border-color: var(--red); background: var(--red); color: #fff; transform: scale(1.05); }
+  .step__n { color: var(--muted); display: block; margin: 8px 0 8px; transition: color .4s; }
+  .step.is-on .step__n { color: var(--red); }
+  .step h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); margin-bottom: 10px; transition: color .4s; color: var(--muted); }
+  .step.is-on h3 { color: var(--ink); }
+  .step p { max-width: 420px; }
+
+  /* PROSJEKTER */
+  .work__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
+  .work__head :global(h2) { margin-bottom: 16px; }
+  .work__ctrl { display: flex; gap: 16px; align-items: center; }
+  .filters { display: flex; padding: 5px; background: #fff; border-radius: var(--pill); border: 1px solid var(--line); }
+  .filters button { height: 40px; padding: 0 18px; border-radius: var(--pill); font-family: var(--f-label); font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dark); transition: all .35s var(--ease); }
+  .filters button:hover { color: var(--red); }
+  .filters button.is-on { background: var(--ink); color: #fff; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid #dcdcdc; display: grid; place-items: center; color: var(--ink); transition: all .4s var(--ease); }
+  .arrows button:first-child :global(.icon) { transform: rotate(180deg); }
+  .arrows button:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .rail {
+    display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 4px max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))) 8px;
+    scroll-padding-inline: max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut)));
+    cursor: grab;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
+  .rail.is-drag .card { pointer-events: none; }
+  .card { flex: 0 0 clamp(290px, 31vw, 410px); scroll-snap-align: start; background: #fff; border-radius: var(--r-lg); padding: 12px 12px 28px; transition: transform .6s var(--ease), box-shadow .6s var(--ease), opacity .4s; }
+  .card.is-hidden { display: none; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -30px rgba(29,28,33,.35); }
+  .card__img { aspect-ratio: 4 / 3; border-radius: var(--r); margin-bottom: 22px; }
+  .card:hover .card__img :global(img) { transform: scale(1.06); }
+  .card__type { display: inline-block; margin: 0 12px 10px; color: var(--muted); }
+  .card__type.is-proj { color: var(--red); }
+  .card h3 { margin: 0 12px 10px; font-size: 1.25rem; }
+  .card p { margin: 0 12px 20px; font-size: 15px; line-height: 1.55; }
+  .card .link-arrow { margin: 0 12px; }
+  .rail__prog { height: 2px; background: #e3e3e3; margin-top: 36px; border-radius: 2px; overflow: hidden; }
+  .rail__prog span { display: block; height: 100%; width: 30%; background: var(--ink); border-radius: 2px; transition: transform .2s linear, width .3s; }
+
+  /* KUNDEOMTALER */
+  .reviews__score { display: flex; gap: 18px; align-items: center; }
+  .reviews__score p { max-width: 320px; font-size: 15px; }
+  .stars { display: inline-flex; gap: 3px; color: #f5b301; }
+  .stars :global(.icon) { fill: currentColor; }
+  .reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .rev { position: relative; margin: 0; padding: 36px 32px 30px; border-radius: var(--r-lg); border: 1px solid var(--line); display: flex; flex-direction: column; transition: all .5s var(--ease); background: #fff; }
+  .rev:hover { border-color: transparent; box-shadow: 0 30px 60px -30px rgba(29,28,33,.3); transform: translateY(-4px); }
+  .rev__q { position: absolute; top: 30px; right: 30px; color: var(--soft); transition: color .5s; }
+  .rev__q :global(.icon) { fill: currentColor; }
+  .rev:hover .rev__q { color: rgba(249,27,36,.14); }
+  .stars--sm { margin-bottom: 20px; }
+  .rev blockquote { margin: 0 0 32px; font-size: 18px; line-height: 1.55; color: var(--dark); font-weight: 400; flex: 1; }
+  .rev figcaption { display: flex; align-items: center; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.35; }
+  .rev__av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-family: var(--f-head); font-weight: 700; font-size: 14px; flex: none; transition: background .4s; }
+  .rev:hover .rev__av { background: var(--red); }
+  .rev__job { margin-left: auto; color: var(--muted); }
+
+  /* FAQ */
+  .faqsec__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .faqsec__head { position: sticky; top: calc(var(--header-h) + 40px); }
+  .faqsec__head :global(h2) { margin-bottom: 22px; }
+  .ask { display: flex; gap: 18px; align-items: center; margin-top: 36px; padding: 22px 24px; background: #fff; border-radius: var(--r); }
+  .ask__ic { width: 54px; height: 54px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; flex: none; }
+  .ask .label { color: var(--muted); display: block; margin-bottom: 4px; }
+  .ask a { display: block; font-family: var(--f-head); font-weight: 700; font-size: 1.4rem; color: var(--ink); letter-spacing: -.02em; line-height: 1.2; transition: color .3s; }
+  .ask a:hover { color: var(--red); }
+  .ask a.ask__mail { font-family: var(--f-body); font-weight: 400; font-size: 15px; letter-spacing: 0; color: var(--text); }
+  .faqsec :global(.faq__item) { border-color: #e0e0e0; }
+
+  @media (max-width: 1060px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats li:nth-child(2) { border-right: 0; }
+    .stats li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .stats li:nth-child(3) { padding-left: 0; }
+    .reviews__grid { grid-template-columns: 1fr; max-width: 680px; }
+  }
+  @media (max-width: 960px) {
+    .hero__grid, .svc__grid, .about__grid, .process__grid, .faqsec__grid { grid-template-columns: 1fr; }
+    .hero__media { margin-left: calc(-1 * var(--gut)); }
+    .hero__img { aspect-ratio: 16 / 11; border-radius: 0; }
+    :global(.js) .hero__img[data-reveal="clip"], :global(.js) .hero__img[data-reveal="clip"].in { clip-path: none; }
+    .hero__media { order: -1; margin-top: -40px; }
+    .svc__stage { display: none; }
+    .svc__tab.is-active { padding-left: 4px; }
+    .process__head, .faqsec__head { position: static; }
+  }
+  @media (max-width: 640px) {
+    .stats li { padding: 24px 16px 22px; }
+    .stats li:first-child, .stats li:nth-child(3) { padding-left: 0; }
+    .svc__tab { grid-template-columns: 44px 1fr 36px; }
+    .svc__num { display: none; }
+    .svc__ic { width: 44px; height: 44px; }
+    .hero__trust { flex-direction: column; align-items: flex-start; }
+    .arrows { display: none; }
+    .work__ctrl { width: 100%; }
+    .filters { width: 100%; justify-content: space-between; }
+  }
+</style>
+
+<script>
+  // Tjenestevelger
+  document.querySelectorAll<HTMLElement>('[data-svc]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const isMobile = () => matchMedia('(max-width: 960px)').matches;
+    const set = (i: number) => {
+      tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', String(k === i)); });
+      panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('mouseenter', () => !isMobile() && set(i));
+      t.addEventListener('focus', () => set(i));
+      t.addEventListener('click', () => {
+        if (isMobile()) { const id = ['privat', 'naering', 'forsikring', 'graving'][i]; location.href = `/tjenester#${id}`; }
+        else set(i);
+      });
+    });
+  });
+
+  // Prosess – fremdriftslinje
+  const steps = document.querySelector<HTMLElement>('[data-steps]');
+  if (steps) {
+    const fill = steps.querySelector<HTMLElement>('[data-fill]')!;
+    const items = [...steps.querySelectorAll<HTMLElement>('[data-step]')];
+    const upd = () => {
+      const r = steps.getBoundingClientRect(); const vh = innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / r.height));
+      fill.style.setProperty('--p', String(p));
+      items.forEach((it) => it.classList.toggle('is-on', it.getBoundingClientRect().top < vh));
+    };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+
+  // Prosjektskinne: dra, piler, filter og fremdrift
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  if (rail) {
+    const prog = document.querySelector<HTMLElement>('[data-prog]')!;
+    const card = () => rail.querySelector<HTMLElement>('.card:not(.is-hidden)');
+    const step = () => (card()?.offsetWidth ?? 400) + 24;
+    document.querySelector('[data-next]')?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    document.querySelector('[data-prev]')?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    const upd = () => {
+      const max = rail.scrollWidth - rail.clientWidth; const vis = rail.clientWidth / rail.scrollWidth;
+      prog.style.width = Math.min(100, vis * 100) + '%';
+      prog.style.transform = `translateX(${max > 0 ? (rail.scrollLeft / max) * (1 / vis - 1) * 100 : 0}%)`;
+    };
+    rail.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    let down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
+    addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; rail.classList.add('is-drag'); } rail.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('is-drag'); });
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('is-on', x === b));
+      const f = b.dataset.filter;
+      rail.querySelectorAll<HTMLElement>('.card').forEach((c) => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.type !== f));
+      rail.scrollTo({ left: 0 }); upd();
+    }));
+  }
+
+  // Lett parallax på hero-bildet
+  const par = document.querySelector<HTMLElement>('[data-parallax] img');
+  if (par && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', () => {
+      par.style.transition = 'transform .15s linear';
+      const y = Math.min(scrollY, 900);
+      par.style.transform = `scale(${1 + y * 0.00012}) translateY(${y * 0.04}px)`;
+    }, { passive: true });
+  }
+</script>

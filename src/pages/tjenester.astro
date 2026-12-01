@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SplitHeading from '../components/SplitHeading.astro';
+import Certs from '../components/Certs.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { services, company } from '../data/site';
+import { img, alts } from '../data/images';
+
+const serviceIcons: Record<string, string> = { privat: 'home', naering: 'building', forsikring: 'umbrella', graving: 'digger' };
+const heroImg: Record<string, keyof typeof img> = { privat: 'hero', naering: 'biler', forsikring: 'forsikringHero', graving: 'gravingHero' };
+---
+<Base title="Tjenester | Bjørns Bygg AS – byggmester i Vestfold" description="Byggtjenester for private, næring, forsikringsskader og graving og grunnarbeid i Vestfold. Gratis og uforpliktende befaring.">
+
+  <section class="phero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brødsmuler" data-reveal><a href="/">Hjem</a><Icon name="chevron" size={14} stroke={2} /><span aria-current="page">Tjenester</span></nav>
+      <div class="phero__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Tjenester</span>
+          <SplitHeading tag="h1" text="Byggtjenester med kvalitet i alle ledd" accent={['kvalitet']} />
+        </div>
+        <div class="phero__side" data-reveal style="--d:.2s">
+          <p class="lead">Som byggmester i Vestfold leverer vi komplette bygg- og håndverkstjenester til private, bedrifter og offentlige aktører. Velg området som passer ditt prosjekt.</p>
+        </div>
+      </div>
+
+      <div class="jump">
+        {services.map((s, i) => (
+          <a href={`#${s.id}`} class="jump__card" data-reveal style={`--d:${0.1 + i * 0.07}s`}>
+            <span class="jump__ic"><Icon name={serviceIcons[s.id]} size={24} /></span>
+            <span class="jump__n label">0{i + 1}</span>
+            <strong>{s.label}</strong>
+            <span class="jump__d">{s.lead}</span>
+            <span class="jump__go"><Icon name="arrow" size={18} stroke={2} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Klebrig undermeny med scrollspy -->
+  <div class="subnav" data-subnav>
+    <div class="wrap subnav__in">
+      <div class="subnav__track" data-track>
+        <span class="subnav__ind" data-sind></span>
+        {services.map((s) => <a href={`#${s.id}`} data-spy={s.id}>{s.label}</a>)}
+      </div>
+      <a href="/kontakt" class="subnav__cta">Gratis befaring <Icon name="arrow" size={16} stroke={2} /></a>
+    </div>
+  </div>
+
+  {services.map((s, i) => (
+    <section class={`srv ${i % 2 ? 'srv--alt' : ''}`} id={s.id} data-section>
+      <div class="wrap">
+        <div class="srv__top">
+          <div class="srv__img frame" data-reveal="clip">
+            <Image src={img[heroImg[s.id]]} alt={alts[heroImg[s.id]]} widths={[640, 1000, 1400]} sizes="(max-width: 960px) 100vw, 55vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          </div>
+          <div class="srv__txt">
+            <span class="eyebrow" data-reveal>0{i + 1} — {s.label}</span>
+            <SplitHeading text={s.title} />
+            <p class="lead" data-reveal>{s.intro}</p>
+            <div class="srv__btns" data-reveal>
+              <a href="/kontakt" class="btn">Gratis befaring
+                <span class="ic-wrap"><Icon name="arrow" size={18} stroke={2} /><Icon name="arrow" size={18} stroke={2} /></span>
+              </a>
+              <a href={company.phoneHref} class="link-arrow"><span class="line">Ring {company.phone}</span><Icon name="arrow" size={18} stroke={2} /></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="srv__label" data-reveal>
+          <span class="label">{s.label} – dette hjelper vi deg med</span>
+          <span class="srv__count">{s.items.length} tjenester</span>
+        </div>
+        <ul class="items">
+          {s.items.map((it, k) => (
+            <li class="item" data-reveal style={`--d:${(k % 3) * 0.08}s`}>
+              <span class="item__n">{String(k + 1).padStart(2, '0')}</span>
+              <h3>{it.t}</h3>
+              <p>{it.d}</p>
+              <span class="item__line"></span>
+            </li>
+          ))}
+        </ul>
+
+        {s.id === 'graving' && (
+          <div class="gallery">
+            {(['grav1', 'grav2', 'grav3'] as const).map((g, k) => (
+              <div class="gallery__img frame" data-reveal="clip" style={`--d:${k * 0.12}s`}>
+                <Image src={img[g]} alt={alts[g]} widths={[480, 640]} sizes="(max-width: 760px) 100vw, 33vw" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div>
+          <span class="eyebrow" data-reveal>Trygghet i hvert prosjekt</span>
+          <SplitHeading text="Godkjent, sertifisert og lokal" accent={['lokal']} />
+        </div>
+        <p class="lead" data-reveal>Etablert i 2008, mesterbedrift siden 2014 og 30 fagfolk samlet under samme tak – med én kontaktperson gjennom hele prosjektet.</p>
+      </div>
+      <Certs />
+    </div>
+  </section>
+
+  <div class="section--soft"><CtaBlock image="viulsrod40" /></div>
+</Base>
+
+<style>
+  .phero { padding: clamp(32px, 5vw, 64px) 0 clamp(56px, 7vw, 96px); background: var(--soft); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font-family: var(--f-label); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: clamp(36px, 5vw, 64px); color: var(--muted); }
+  .crumbs a { color: var(--dark); transition: color .3s; }
+  .crumbs a:hover { color: var(--red); }
+  .crumbs :global(.icon) { transform: rotate(-90deg); }
+  .phero__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: end; }
+  .phero__grid :global(h1) { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+  .jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(48px, 6vw, 80px); }
+  .jump__card { position: relative; display: grid; align-content: start; gap: 6px; padding: 26px 24px 28px; background: #fff; border-radius: var(--r-lg); border: 1px solid transparent; transition: all .5s var(--ease); overflow: hidden; }
+  .jump__card:hover { border-color: var(--ink); transform: translateY(-4px); }
+  .jump__ic { width: 54px; height: 54px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; color: var(--ink); margin-bottom: 22px; transition: all .5s var(--ease); }
+  .jump__card:hover .jump__ic { background: var(--red); color: #fff; transform: rotate(-8deg); }
+  .jump__n { color: var(--red); }
+  .jump__card strong { font-family: var(--f-head); font-weight: 700; font-size: 1.25rem; color: var(--ink); letter-spacing: -.02em; }
+  .jump__d { font-size: 14.5px; line-height: 1.45; padding-right: 30px; }
+  .jump__go { position: absolute; top: 26px; right: 24px; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--ink); transition: all .5s var(--ease); }
+  .jump__go :global(.icon) { transform: rotate(90deg); }
+  .jump__card:hover .jump__go { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .subnav { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); transition: top .55s var(--ease); }
+  :global(body:has(.hdr:not(.is-hidden))) .subnav { top: var(--header-h); }
+  .subnav__in { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 20px; }
+  .subnav__track { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .subnav__track::-webkit-scrollbar { display: none; }
+  .subnav__track a { position: relative; z-index: 1; height: 42px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: var(--pill); font-family: var(--f-label); font-weight: 500; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dark); white-space: nowrap; transition: color .4s var(--ease); }
+  .subnav__track a:hover { color: var(--red); }
+  .subnav__track a.is-on { color: #fff; }
+  .subnav__ind { position: absolute; top: 0; left: 0; height: 42px; border-radius: var(--pill); background: var(--ink); transition: transform .55s var(--ease), width .55s var(--ease), opacity .3s; opacity: 0; }
+  .subnav__cta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-head); font-weight: 700; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+  .subnav__cta :global(.icon) { transition: transform .4s var(--ease); }
+  .subnav__cta:hover :global(.icon) { transform: translateX(4px); }
+
+  .srv { padding-block: clamp(80px, 10vw, 136px); scroll-margin-top: 140px; }
+  .srv + .srv { border-top: 1px solid var(--line); }
+  .srv__top { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .srv--alt .srv__img { order: 2; }
+  .srv__img { aspect-ratio: 4 / 3.2; border-radius: var(--r-lg); }
+  .srv__txt :global(h2) { margin-bottom: 22px; font-size: clamp(2rem, 3.2vw, 2.9rem); }
+  .srv__btns { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
+
+  .srv__label { display: flex; justify-content: space-between; align-items: center; margin: clamp(64px, 7vw, 96px) 0 0; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .srv__label .label { color: var(--ink); }
+  .srv__count { font-size: 14px; color: var(--muted); }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .item { position: relative; padding: 34px 32px 38px 0; border-bottom: 1px solid var(--line); transition: background .4s; }
+  .item:not(:nth-child(3n + 1)) { padding-left: 32px; border-left: 1px solid var(--line); }
+  .item__n { display: block; font-family: var(--f-head); font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 18px; transition: color .4s; }
+  .item h3 { font-size: 1.3rem; margin-bottom: 12px; transition: transform .5s var(--ease); }
+  .item p { font-size: 15.5px; line-height: 1.6; }
+  .item__line { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .item:hover .item__n { color: var(--red); }
+  .item:hover h3 { transform: translateX(4px); }
+  .item:hover .item__line { transform: scaleX(1); }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .gallery__img { aspect-ratio: 4 / 3; }
+  .gallery__img:hover :global(img) { transform: scale(1.05); }
+
+  @media (max-width: 1060px) {
+    .jump { grid-template-columns: 1fr 1fr; }
+    .items { grid-template-columns: 1fr 1fr; }
+    .item:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+    .item:nth-child(2n) { padding-left: 28px; border-left: 1px solid var(--line); }
+    .subnav__cta { display: none; }
+  }
+  @media (max-width: 960px) {
+    .phero__grid, .srv__top { grid-template-columns: 1fr; gap: 28px; }
+    .srv--alt .srv__img { order: 0; }
+  }
+  @media (max-width: 620px) {
+    .jump, .items, .gallery { grid-template-columns: 1fr; }
+    .item:nth-child(2n) { padding-left: 0; border-left: 0; }
+    .subnav__in { height: 60px; }
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  const ind = document.querySelector<HTMLElement>('[data-sind]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+  let current = '';
+  const move = (a?: HTMLAnchorElement) => {
+    if (!track || !ind) return;
+    if (!a) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1';
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = `translateX(${a.offsetLeft}px)`;
+    const target = a.offsetLeft - track.clientWidth / 2 + a.offsetWidth / 2;
+    track.scrollTo({ left: target, behavior: 'smooth' });
+  };
+  const spy = () => {
+    const y = innerHeight * 0.35;
+    let id = '';
+    sections.forEach((s) => { if (s.getBoundingClientRect().top < y) id = s.id; });
+    if (id === current) return;
+    current = id;
+    links.forEach((l) => l.classList.toggle('is-on', l.dataset.spy === id));
+    move(links.find((l) => l.dataset.spy === id));
+  };
+  addEventListener('scroll', spy, { passive: true });
+  addEventListener('resize', () => move(links.find((l) => l.dataset.spy === current)));
+  spy();
+</script>

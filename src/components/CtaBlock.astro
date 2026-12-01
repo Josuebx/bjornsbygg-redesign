@@ -1,0 +1,55 @@
+---
+// Avsluttende handlingsblokk – tekst og bilde side om side (ingen overlegg på bildet)
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import SplitHeading from './SplitHeading.astro';
+import { steps, company } from '../data/site';
+import { img, alts } from '../data/images';
+interface Props { title?: string; text?: string; image?: keyof typeof img }
+const {
+  title = 'Klar for ditt neste prosjekt?',
+  text = 'Trenger du en byggmester i Vestfold? Enten du planlegger et tilbygg, en totalrehabilitering eller trenger hjelp etter en skade, tar vi gjerne en uforpliktende prat om prosjektet ditt.',
+  image = 'hamnehagen',
+} = Astro.props;
+---
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__box">
+      <div class="cta__txt">
+        <span class="eyebrow">Gratis befaring</span>
+        <SplitHeading text={title} accent={['neste', 'prosjekt?']} />
+        <p class="lead">{text}</p>
+        <div class="cta__btns">
+          <a href="/kontakt" class="btn">Kontakt oss
+            <span class="ic-wrap"><Icon name="arrow" size={18} stroke={2} /><Icon name="arrow" size={18} stroke={2} /></span>
+          </a>
+          <a href={company.phoneHref} class="btn btn--light"><Icon name="phone" size={17} /> Ring {company.phone}</a>
+        </div>
+        <ul class="cta__list">
+          {steps.map((s) => <li><Icon name="check" size={16} stroke={2.4} />{s.t}</li>)}
+        </ul>
+      </div>
+      <div class="cta__img frame" data-reveal="clip">
+        <Image src={img[image]} alt={alts[image]} widths={[640, 960, 1400]} sizes="(max-width: 960px) 100vw, 50vw" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: 0 var(--sec); }
+  .cta__box { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); border-radius: var(--r-lg); overflow: hidden; color: rgba(255,255,255,.7); }
+  .cta__txt { padding: clamp(40px, 6vw, 88px); }
+  .cta__txt :global(h2) { color: #fff; margin-bottom: 22px; }
+  .cta__txt .lead { color: rgba(255,255,255,.7); max-width: 520px; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 40px; }
+  .cta__list { list-style: none; margin: 0; padding: 28px 0 0; border-top: 1px solid rgba(255,255,255,.12); display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .cta__list li { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 400; font-size: 15.5px; }
+  .cta__list :global(.icon) { color: var(--red); flex: none; }
+  .cta__img { border-radius: 0; min-height: 420px; }
+  .cta__img :global(img) { position: absolute; inset: 0; }
+  :global(.js) .cta__img[data-reveal="clip"] { clip-path: inset(0 0 0 30%); }
+  :global(.js) .cta__img[data-reveal="clip"].in { clip-path: inset(0 0 0 0); }
+  @media (max-width: 960px) { .cta__box { grid-template-columns: 1fr; } .cta__img { min-height: 300px; order: -1; } }
+  @media (max-width: 480px) { .cta__list { grid-template-columns: 1fr; } }
+</style>

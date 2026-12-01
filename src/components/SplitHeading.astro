@@ -1,0 +1,13 @@
+---
+// Overskrift som avsløres ord for ord. Ord i `accent` farges røde.
+interface Props { text: string; tag?: 'h1' | 'h2' | 'h3'; accent?: string[]; class?: string; delay?: number }
+const { text, tag: Tag = 'h2', accent = [], class: cls = '', delay = 0 } = Astro.props;
+const words = text.split(' ');
+---
+<Tag class={`split-words ${cls}`} style={`--d:${delay}s`} aria-label={text}>
+  {words.map((w, i) => (
+    <>
+      <span class="w" aria-hidden="true"><span class={accent.includes(w) ? 'accent' : ''} style={`--i:${i}`}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}
+    </>
+  ))}
+</Tag>

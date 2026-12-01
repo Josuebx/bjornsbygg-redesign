@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { company, certs } from '../data/site';
+import { certImg } from '../data/images';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <img src="/logo-white.png" alt="Bjørns Bygg AS" width="426" height="195" class="ftr__logo" loading="lazy" />
+        <p>Din lokale byggmester. Vi leverer kvalitet i alle ledd. Fra små oppdrag til store prosjekter.</p>
+        <div class="ftr__social">
+          <a href={company.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" size={18} /></a>
+          <a href={company.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
+        </div>
+      </div>
+      <div class="ftr__col">
+        <h4 class="label">Tjenester</h4>
+        <ul>
+          <li><a href="/tjenester#privat">For private</a></li>
+          <li><a href="/tjenester#naering">For næring</a></li>
+          <li><a href="/tjenester#forsikring">Forsikringsskader</a></li>
+          <li><a href="/tjenester#graving">Graving og grunnarbeid</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h4 class="label">Informasjon</h4>
+        <ul>
+          <li><span>Om oss</span></li>
+          <li><span>Referanser</span></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+          <li><span>Miljøfyrtårn</span></li>
+          <li><span>Ledig stilling</span></li>
+          <li><span>Personvern</span></li>
+        </ul>
+      </div>
+      <div class="ftr__col ftr__contact">
+        <h4 class="label">Kontakt oss</h4>
+        <a href={company.phoneHref} class="ftr__big">{company.phone}</a>
+        <a href={`mailto:${company.email}`} class="ftr__mail">{company.email}</a>
+        <a href={company.mapsHref} target="_blank" rel="noopener" class="ftr__addr"><Icon name="pin" size={16} />{company.address}, {company.postal}</a>
+        <p class="ftr__org">Org.nr: {company.orgnr}</p>
+      </div>
+    </div>
+
+    <div class="ftr__certs">
+      {certs.map((c) => (
+        <div class="ftr__cert" title={c.t}>
+          <Image src={certImg[c.key as keyof typeof certImg]} alt={c.t} width={120} height={120} />
+        </div>
+      ))}
+      <p>Mesterbedrift · Sentralt godkjent · Miljøfyrtårn · Godkjent lærebedrift</p>
+    </div>
+
+    <div class="ftr__bottom">
+      <span>© {year} Bjørns Bygg AS</span>
+      <a href="#top" class="ftr__up" aria-label="Til toppen">Til toppen <Icon name="arrow" size={16} stroke={2} /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--ink); color: rgba(255,255,255,.6); padding: clamp(72px, 9vw, 120px) 0 32px; font-size: 15.5px; }
+  .ftr__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .ftr__logo { width: 170px; height: auto; margin-bottom: 24px; }
+  .ftr__brand p { max-width: 300px; }
+  .ftr__social { display: flex; gap: 10px; margin-top: 28px; }
+  .ftr__social a { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); display: grid; place-items: center; color: #fff; transition: all .4s var(--ease); }
+  .ftr__social a:hover { background: var(--red); border-color: var(--red); transform: translateY(-3px); }
+  .ftr h4 { color: #fff; margin-bottom: 22px; font-family: var(--f-label); letter-spacing: .14em; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ftr ul a, .ftr ul span { position: relative; display: inline-block; transition: color .3s, transform .4s var(--ease); }
+  .ftr ul a:hover { color: #fff; transform: translateX(4px); }
+  .ftr ul span { cursor: default; }
+  .ftr__contact { display: grid; align-content: start; gap: 8px; }
+  .ftr__big { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: #fff; letter-spacing: -.02em; transition: color .3s; }
+  .ftr__big:hover { color: var(--red); }
+  .ftr__mail { color: #fff; }
+  .ftr__mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ftr__addr { display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .ftr__addr:hover { color: #fff; }
+  .ftr__org { font-size: 13.5px; opacity: .7; }
+  .ftr__certs { display: flex; align-items: center; gap: 14px; padding: 36px 0; border-bottom: 1px solid rgba(255,255,255,.1); flex-wrap: wrap; }
+  .ftr__cert { width: 64px; height: 64px; border-radius: 12px; background: #fff; padding: 8px; transition: transform .4s var(--ease); }
+  .ftr__cert:hover { transform: translateY(-4px) rotate(-3deg); }
+  .ftr__cert img { width: 100%; height: 100%; object-fit: contain; }
+  .ftr__certs p { margin-left: auto; font-family: var(--f-label); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .ftr__bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; font-size: 13.5px; }
+  .ftr__up { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+  .ftr__up :global(.icon) { transform: rotate(-90deg); transition: transform .4s var(--ease); }
+  .ftr__up:hover :global(.icon) { transform: rotate(-90deg) translateX(4px); }
+  @media (max-width: 960px) {
+    .ftr__top { grid-template-columns: 1fr 1fr; }
+    .ftr__brand { grid-column: 1 / -1; }
+    .ftr__certs p { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 560px) { .ftr__top { grid-template-columns: 1fr; } .ftr { padding-bottom: 100px; } }
+</style>

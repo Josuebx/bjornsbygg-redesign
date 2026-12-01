@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq" data-faq>
+  {items.map((f, i) => (
+    <details class="faq__item" data-reveal style={`--d:${i * 0.04}s`} open={i === 0}>
+      <summary>
+        <span class="faq__n label">{String(i + 1).padStart(2, '0')}</span>
+        <span class="faq__q">{f.q}</span>
+        <span class="faq__ic"><Icon name="plus" size={18} stroke={2} /></span>
+      </summary>
+      <div class="faq__a"><div><p>{f.a}</p></div></div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { border-top: 1px solid var(--line); }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px; padding: 24px 0; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .faq__n { color: var(--muted); transition: color .3s; }
+  .faq__q { font-family: var(--f-head); font-weight: 600; font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--ink); letter-spacing: -.01em; transition: color .3s, transform .5s var(--ease); }
+  summary:hover .faq__q { transform: translateX(6px); }
+  summary:hover .faq__n, .faq__item[open] .faq__n { color: var(--red); }
+  .faq__ic { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--ink); transition: all .45s var(--ease); }
+  summary:hover .faq__ic { border-color: var(--ink); }
+  .faq__item[open] .faq__ic { background: var(--red); border-color: var(--red); color: #fff; transform: rotate(135deg); }
+  .faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .faq__a > div { overflow: hidden; }
+  .faq__a p { padding: 0 56px 26px 56px; max-width: 760px; }
+  .faq__item[open] .faq__a { grid-template-rows: 1fr; }
+  @media (max-width: 600px) { summary { grid-template-columns: 32px 1fr 40px; } .faq__a p { padding: 0 0 24px 44px; } }
+</style>
+
+<script>
+  // Myk åpning/lukking og bare ett åpent spørsmål om gangen
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLDetailsElement>('details')];
+    items.forEach((d) => {
+      const s = d.querySelector('summary')!;
+      s.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (d.open) {
+          d.querySelector<HTMLElement>('.faq__a')!.style.gridTemplateRows = '0fr';
+          setTimeout(() => { d.open = false; d.querySelector<HTMLElement>('.faq__a')!.style.gridTemplateRows = ''; }, 380);
+        } else {
+          items.forEach((o) => { if (o !== d && o.open) { o.querySelector<HTMLElement>('.faq__a')!.style.gridTemplateRows = '0fr'; setTimeout(() => { o.open = false; o.querySelector<HTMLElement>('.faq__a')!.style.gridTemplateRows = ''; }, 380); } });
+          const a = d.querySelector<HTMLElement>('.faq__a')!;
+          a.style.gridTemplateRows = '0fr'; d.open = true;
+          requestAnimationFrame(() => requestAnimationFrame(() => (a.style.gridTemplateRows = '')));
+        }
+      });
+    });
+  });
+</script>

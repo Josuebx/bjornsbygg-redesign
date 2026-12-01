@@ -1,0 +1,255 @@
+---
+import Icon from './Icon.astro';
+import { nav, company } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href?: string) => !!href && (href === '/' ? path === '/' : path.startsWith(href.split('#')[0]));
+---
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <p><span class="dot"></span>Din lokale byggmester i Vestfold — med base på Skoppum i Horten</p>
+    <div class="topbar__r">
+      <a href={`mailto:${company.email}`}><Icon name="mail" size={15} />{company.email}</a>
+      <a href={company.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" size={15} /></a>
+      <a href={company.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size={15} /></a>
+    </div>
+  </div>
+</div>
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a href="/" class="hdr__logo" aria-label="Bjørns Bygg AS – til forsiden">
+      <img src="/logo.png" alt="Bjørns Bygg AS" width="426" height="195" />
+    </a>
+
+    <nav class="nav" aria-label="Hovedmeny" data-nav>
+      <span class="nav__ind" data-ind aria-hidden="true"></span>
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li class={`nav__item ${item.children ? 'has-dd' : ''}`}>
+            {item.href ? (
+              <a href={item.href} class={`nav__link ${isActive(item.href) ? 'is-active' : ''}`} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}{item.children && <Icon name="chevron" size={14} class="nav__chev" stroke={2} />}
+              </a>
+            ) : (
+              <span class="nav__link is-empty" tabindex="0" aria-disabled="true">
+                {item.label}{item.children && <Icon name="chevron" size={14} class="nav__chev" stroke={2} />}
+              </span>
+            )}
+            {item.children && (
+              <div class="dd">
+                <ul class="dd__panel">
+                  {item.children.map((c, i) => (
+                    <li style={`--i:${i}`}>
+                      {c.href ? (
+                        <a href={c.href} class="dd__link">
+                          <span class="dd__t">{c.label}<Icon name="arrow" size={16} stroke={2} /></span>
+                          {c.desc && <span class="dd__d">{c.desc}</span>}
+                        </a>
+                      ) : (
+                        <span class="dd__link is-empty" aria-disabled="true">
+                          <span class="dd__t">{c.label}</span>
+                          {c.desc && <span class="dd__d">{c.desc}</span>}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__cta">
+      <a href={company.phoneHref} class="hdr__tel">
+        <span class="hdr__tel-ic"><Icon name="phone" size={17} /></span>
+        <span><small class="label">Ring oss</small>{company.phone}</span>
+      </a>
+      <a href="/kontakt" class="btn btn--sm">Gratis befaring
+        <span class="ic-wrap"><Icon name="arrow" size={18} stroke={2} /><Icon name="arrow" size={18} stroke={2} /></span>
+      </a>
+    </div>
+
+    <button class="burger" aria-label="Åpne meny" aria-expanded="false" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mnav" data-mnav aria-hidden="true">
+  <div class="mnav__in">
+    <ul>
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          {item.href ? <a href={item.href} class={isActive(item.href) ? 'is-active' : ''}>{item.label}</a> : <span class="is-empty">{item.label}</span>}
+          {item.children && (
+            <ul class="mnav__sub">
+              {item.children.map((c) => (
+                <li>{c.href ? <a href={c.href}>{c.label}</a> : <span class="is-empty">{c.label}</span>}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="mnav__foot">
+      <a href={company.phoneHref} class="btn">Ring {company.phone}</a>
+      <a href={`mailto:${company.email}`} class="mnav__mail">{company.email}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .topbar { background: var(--ink); color: rgba(255,255,255,.66); font-size: 13.5px; }
+  .topbar__in { display: flex; justify-content: space-between; align-items: center; height: 42px; gap: 24px; }
+  .topbar p { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(249,27,36,.2); }
+  .topbar__r { display: flex; align-items: center; gap: 22px; }
+  .topbar__r a { display: inline-flex; align-items: center; gap: 8px; transition: color .3s; }
+  .topbar__r a:hover { color: #fff; }
+  @media (max-width: 900px) { .topbar { display: none; } }
+
+  .hdr {
+    position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: transform .55s var(--ease), border-color .3s, box-shadow .4s;
+  }
+  .hdr.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -20px rgba(0,0,0,.25); }
+  .hdr.is-hidden { transform: translateY(-100%); }
+  .hdr__in { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 24px; }
+  .hdr__logo img { height: 50px; width: auto; transition: transform .5s var(--ease); }
+  .hdr__logo:hover img { transform: scale(1.03); }
+
+  .nav { position: relative; }
+  .nav__list { display: flex; list-style: none; margin: 0; padding: 0; gap: 2px; }
+  .nav__item { position: relative; }
+  .nav__link {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px;
+    height: 44px; padding: 0 13px; border-radius: var(--pill); white-space: nowrap;
+    font-family: var(--f-label); font-weight: 500; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--dark); cursor: pointer; transition: color .35s var(--ease);
+  }
+  .nav__link.is-empty { cursor: default; }
+  .nav__link.is-active { color: var(--red); }
+  .nav__link :global(.nav__chev) { transition: transform .4s var(--ease); opacity: .6; }
+  .nav__item.has-dd:hover :global(.nav__chev), .nav__item.has-dd:focus-within :global(.nav__chev) { transform: rotate(180deg); }
+  .nav__ind {
+    position: absolute; top: 50%; left: 0; height: 44px; width: 0; margin-top: -22px; border-radius: var(--pill);
+    background: var(--soft); opacity: 0; pointer-events: none;
+    transition: transform .5s var(--ease), width .5s var(--ease), opacity .3s;
+  }
+  .nav__ind::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--red); }
+
+  .dd { position: absolute; top: 100%; left: -12px; padding-top: 14px; pointer-events: none; }
+  .dd__panel {
+    list-style: none; margin: 0; padding: 10px; min-width: 330px; background: #fff; border-radius: var(--r);
+    border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgba(29,28,33,.28);
+    opacity: 0; transform: translateY(10px) scale(.98); transform-origin: top left;
+    transition: opacity .35s var(--ease), transform .45s var(--ease);
+  }
+  .dd__panel li { opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .4s var(--ease); transition-delay: calc(var(--i) * 45ms + 60ms); }
+  .has-dd:hover .dd, .has-dd:focus-within .dd { pointer-events: auto; }
+  .has-dd:hover .dd__panel, .has-dd:focus-within .dd__panel { opacity: 1; transform: none; }
+  .has-dd:hover .dd__panel li, .has-dd:focus-within .dd__panel li { opacity: 1; transform: none; }
+  .dd__link { display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r-sm); transition: background .3s; }
+  .dd__link:not(.is-empty):hover { background: var(--soft); }
+  .dd__link.is-empty { cursor: default; opacity: .75; }
+  .dd__t { display: flex; align-items: center; justify-content: space-between; font-family: var(--f-head); font-weight: 700; font-size: 15px; color: var(--ink); letter-spacing: -.01em; }
+  .dd__t :global(.icon) { color: var(--red); opacity: 0; transform: translateX(-8px); transition: all .4s var(--ease); }
+  .dd__link:hover .dd__t :global(.icon) { opacity: 1; transform: none; }
+  .dd__d { font-size: 14px; color: var(--text); line-height: 1.4; }
+
+  .hdr__cta { display: flex; align-items: center; gap: 22px; }
+  .hdr__tel { display: flex; align-items: center; gap: 12px; font-family: var(--f-head); font-weight: 700; color: var(--ink); font-size: 16px; line-height: 1.1; white-space: nowrap; }
+  .hdr__tel small { display: block; color: var(--muted); font-size: 10px; margin-bottom: 3px; }
+  .hdr__tel-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); color: var(--red); transition: all .4s var(--ease); }
+  .hdr__tel:hover .hdr__tel-ic { background: var(--red); border-color: var(--red); color: #fff; transform: rotate(-12deg); }
+
+  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); position: relative; z-index: 70; }
+  .burger span { position: absolute; left: 15px; right: 15px; height: 2px; background: #fff; border-radius: 2px; transition: transform .5s var(--ease), top .5s var(--ease); }
+  .burger span:first-child { top: 19px; } .burger span:last-child { top: 27px; }
+  .burger[aria-expanded="true"] { background: var(--red); }
+  .burger[aria-expanded="true"] span:first-child { top: 23px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] span:last-child { top: 23px; transform: rotate(-45deg); }
+
+  @media (max-width: 1380px) { .hdr__tel { display: none; } }
+  .hdr__in { gap: 16px; }
+  @media (max-width: 1060px) {
+    .nav, .hdr__cta { display: none; }
+    .burger { display: block; }
+    .hdr__logo img { height: 42px; }
+    :root { --header-h: 72px; }
+  }
+
+  .mnav {
+    position: fixed; inset: 0; z-index: 40; background: #fff; padding: calc(var(--header-h) + 20px) var(--gut) 32px;
+    clip-path: circle(0 at calc(100% - 44px) 36px); transition: clip-path .8s var(--ease-io); overflow-y: auto;
+  }
+  .mnav.is-open { clip-path: circle(150% at calc(100% - 44px) 36px); }
+  .mnav__in { display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; gap: 40px; }
+  .mnav ul { list-style: none; margin: 0; padding: 0; }
+  .mnav > .mnav__in > ul > li { border-bottom: 1px solid var(--line); padding: 14px 0; opacity: 0; transform: translateY(20px); transition: all .6s var(--ease); transition-delay: calc(var(--i) * 50ms + 200ms); }
+  .mnav.is-open > .mnav__in > ul > li { opacity: 1; transform: none; }
+  .mnav > .mnav__in > ul > li > a, .mnav > .mnav__in > ul > li > span { font-family: var(--f-head); font-weight: 700; font-size: 30px; letter-spacing: -.03em; color: var(--ink); }
+  .mnav .is-active { color: var(--red) !important; }
+  .mnav .is-empty { opacity: .45; }
+  .mnav__sub { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px !important; }
+  .mnav__sub a, .mnav__sub span { font-size: 15px; color: var(--text); }
+  .mnav__foot { display: grid; gap: 16px; }
+  .mnav__mail { text-align: center; color: var(--dark); }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('[data-hdr]')!;
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    hdr.classList.toggle('is-scrolled', y > 60);
+    if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('is-hidden', y > 400 && y > lastY + 2);
+    if (y < lastY - 2) hdr.classList.remove('is-hidden');
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Glidende indikator i hovedmenyen
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const ind = document.querySelector<HTMLElement>('[data-ind]');
+  if (nav && ind) {
+    const links = [...nav.querySelectorAll<HTMLElement>('.nav__link')];
+    const active = nav.querySelector<HTMLElement>('.nav__link.is-active');
+    const moveTo = (el: HTMLElement | null) => {
+      if (!el) { ind.style.opacity = '0'; return; }
+      const nr = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+      ind.style.width = r.width + 'px';
+      ind.style.transform = `translateX(${r.left - nr.left}px)`;
+      ind.style.opacity = '1';
+    };
+    links.forEach((l) => {
+      l.addEventListener('mouseenter', () => moveTo(l));
+      l.addEventListener('focus', () => moveTo(l));
+    });
+    nav.addEventListener('mouseleave', () => moveTo(active));
+    requestAnimationFrame(() => { ind.style.transition = 'none'; moveTo(active); requestAnimationFrame(() => (ind.style.transition = '')); });
+    window.addEventListener('resize', () => moveTo(active));
+  }
+
+  // Mobilmeny
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mnav = document.querySelector<HTMLElement>('[data-mnav]')!;
+  const toggle = (open?: boolean) => {
+    const o = open ?? burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(o));
+    burger.setAttribute('aria-label', o ? 'Lukk meny' : 'Åpne meny');
+    mnav.classList.toggle('is-open', o);
+    mnav.setAttribute('aria-hidden', String(!o));
+    document.body.classList.toggle('menu-open', o);
+    document.body.style.overflow = o ? 'hidden' : '';
+    hdr.classList.remove('is-hidden');
+  };
+  burger.addEventListener('click', () => toggle());
+  mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+</script>
